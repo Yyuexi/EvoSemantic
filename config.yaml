@@ -1,0 +1,52 @@
+# EvoSemantic Configuration
+# ==========================
+
+project:
+  name: "EvoSemantic"
+  version: "0.1.0"
+  description: "Cross-species single-cell evolutionary comparison framework"
+
+# Data
+data:
+  raw_dir: "data_raw"
+  processed_dir: "data_processed"
+  metadata_dir: "metadata"
+
+# Protein embeddings
+protein_embeddings:
+  model: "esm2_t36_3B_UR50D"  # ESM-2 3B parameter model
+  cache_dir: "protein_embeddings"
+  batch_size: 16
+
+# Macrogenes
+macrogenes:
+  output_dir: "macrogenes"
+  K_values: [500, 1000, 2000, 4000]
+
+# Model (MAE/VAE)
+model:
+  latent_dim: 50
+  mask_ratio: 0.3
+  learning_rate: 1e-4
+  epochs: 200
+  checkpoint_dir: "models"
+
+# Optimal Transport
+ot:
+  method: "fused_partial_gw"  # balanced, partial, unbalanced, fused_partial_gw
+  transported_mass_ratio: 0.95
+  fused_weight: 0.5
+  entropy_reg: 0.01
+
+# UEIS
+ueis:
+  # Components weights
+  entropy_weight: 0.25
+  nearest_distance_weight: 0.25
+  unmatched_mass_weight: 0.25
+  neighborhood_support_weight: 0.25
+
+# Reproducibility
+reproducibility:
+  random_seed: 42
+  n_bootstrap: 30

@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evosemantic"
+version = "0.1.0"
+description = "Cross-species single-cell evolutionary comparison framework"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "EvoSemantic Team"}
+]
+keywords = [
+    "single-cell",
+    "transcriptomics",
+    "evolution",
+    "cross-species",
+    "optimal-transport",
+    "protein-language-model",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "torch>=2.0",
+    "anndata>=0.9",
+    "scanpy>=1.9",
+    "scikit-learn>=1.3",
+    "POT>=0.9",
+    "networkx>=3.1",
+    "pyyaml>=6.0",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1",
+    "pre-commit>=3.0",
+    "jupyter>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/evosemantic/EvoSemantic"
+Documentation = "https://github.com/evosemantic/EvoSemantic"
+Repository = "https://github.com/evosemantic/EvoSemantic.git"
+
+[tool.setuptools.packages.find]
+include = ["evosemantic*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
